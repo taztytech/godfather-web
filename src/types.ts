@@ -1,0 +1,9 @@
+export type Admin = { id: string; email: string; display_name: string; role: 'owner' | 'operator' | 'viewer' }
+export type Overview = { services_total: number; services_healthy: number; services_down: number; active_incidents: number; generated_at: string }
+export type ServiceStatus = { id: string; key: string; name: string; group: string; url: string; critical: boolean; enabled: boolean; healthy: boolean | null; status_code: number | null; latency_ms: number | null; error: string | null; checked_at: string | null }
+export type DatastoreStatus = { name: string; configured: boolean; healthy: boolean | null; database?: string; size_bytes?: number; latency_ms?: number; error?: string }
+export type Incident = { id: string; service: string; group: string; status: 'open' | 'acknowledged' | 'resolved'; summary: string; failure_count: number; started_at: string; acknowledged_at: string | null; resolved_at: string | null; updated_at: string }
+export type Revenue = { configured: boolean; period: string; orders?: number; gmv?: number; completed?: number; cancelled?: number }
+export type Recipient = { id: string; email: string; display_name: string; enabled: boolean; created_at: string }
+export type AuditEvent = { id: string; action: string; target_type: string; target_id: string | null; request_ip: string; metadata: Record<string, unknown>; created_at: string; actor_email: string | null }
+export type HostMetrics = { configured: boolean; load_1m?: number; memory_total_bytes?: number; memory_available_bytes?: number; disk_total_bytes?: number; disk_available_bytes?: number; collected_at?: string }
