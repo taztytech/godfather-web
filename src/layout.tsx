@@ -1,28 +1,5 @@
-import { Activity, BellRing, ClipboardList, Database, Gauge, LogOut, Menu, ShieldCheck, Siren, X } from 'lucide-react'
+import { Activity, BellRing, Bot, Boxes, ChartNoAxesCombined, ChevronRight, CircleGauge, Database, KeyRound, LogOut, Menu, PanelsTopLeft, Server, Settings, ShieldCheck, Siren, Smartphone, X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { useAuth } from './auth'
-import { navigate, usePath } from './navigation'
-
-const nav = [
-  { to: '/', label: 'Overview', icon: Gauge },
-  { to: '/systems', label: 'Systems', icon: Activity },
-  { to: '/datastores', label: 'Datastores', icon: Database },
-  { to: '/incidents', label: 'Incidents', icon: Siren },
-  { to: '/alerts', label: 'Alerts', icon: BellRing },
-  { to: '/audit', label: 'Audit trail', icon: ClipboardList },
-]
-
-export function AppLayout({ children }: { children: ReactNode }) {
-  const { admin, signOut } = useAuth()
-  const [open, setOpen] = useState(false)
-  const path = usePath()
-  return <div className="app-shell">
-    <aside className={open ? 'sidebar sidebar-open' : 'sidebar'}>
-      <div className="brand"><span className="brand-mark"><ShieldCheck size={21} /></span><div><strong>Tazty</strong><small>Godfather</small></div></div>
-      <nav>{nav.map(({ to, label, icon: Icon }) => <a key={to} href={to} className={path === to ? 'active' : ''} onClick={(event) => { event.preventDefault(); navigate(to); setOpen(false) }}><Icon size={18} /><span>{label}</span></a>)}</nav>
-      <div className="sidebar-user"><div className="avatar">{admin?.display_name?.slice(0, 1).toUpperCase() || 'T'}</div><div><strong>{admin?.display_name || 'Owner'}</strong><small>{admin?.role}</small></div><button className="icon-button" onClick={() => void signOut()} title="Sign out"><LogOut size={17} /></button></div>
-    </aside>
-    <div className="mobile-bar"><button className="icon-button" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button><strong>Tazty Godfather</strong></div>
-    <main className="main-content">{children}</main>
-  </div>
-}
+import { useAuth } from './auth'; import { navigate, usePath } from './navigation'
+const groups=[{label:'Command',items:[{to:'/',label:'Control room',icon:CircleGauge},{to:'/business',label:'Revenue intelligence',icon:ChartNoAxesCombined}]},{label:'Products',items:[{to:'/applications',label:'Mobile applications',icon:Smartphone},{to:'/web-surfaces',label:'Web surfaces',icon:PanelsTopLeft}]},{label:'Operations',items:[{to:'/infrastructure',label:'Infrastructure',icon:Server},{to:'/datastores',label:'Data stores',icon:Database},{to:'/recovery',label:'Recovery automation',icon:Bot},{to:'/incidents',label:'Incidents & RCA',icon:Siren}]},{label:'Governance',items:[{to:'/alerts',label:'Alerting',icon:BellRing},{to:'/security',label:'Security access',icon:KeyRound},{to:'/audit',label:'Audit ledger',icon:ShieldCheck},{to:'/settings',label:'Settings',icon:Settings}]}]
+export function AppLayout({children}:{children:ReactNode}){const{admin,signOut}=useAuth();const[open,setOpen]=useState(false);const path=usePath();const current=groups.flatMap(g=>g.items).find(i=>i.to===path)?.label||'Control room';return <div className="app-shell"><aside className={open?'sidebar sidebar-open':'sidebar'}><div className="brand"><span className="brand-mark"><Boxes size={18}/></span><div><strong>GODFATHER</strong><small>TAZTY CONTROL PLANE</small></div></div><div className="rail-state"><span className="pulse-dot"/>PRODUCTION ONLINE</div><nav>{groups.map(group=><section key={group.label}><small>{group.label}</small>{group.items.map(({to,label,icon:Icon})=><a key={to} href={to} className={path===to?'active':''} onClick={e=>{e.preventDefault();navigate(to);setOpen(false)}}><Icon size={16}/><span>{label}</span><ChevronRight size={13}/></a>)}</section>)}</nav><div className="sidebar-user"><div className="avatar">{admin?.display_name?.slice(0,1).toUpperCase()||'T'}</div><div><strong>{admin?.display_name||'Owner'}</strong><small>{admin?.role} / secured</small></div><button className="icon-button" onClick={()=>void signOut()} title="Sign out"><LogOut size={16}/></button></div></aside><header className="command-bar"><button className="icon-button mobile-menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><div><small>TAZTY / PROD /</small><strong>{current}</strong></div><div className="command-meta"><span><Activity size={14}/>Live telemetry</span><time>{new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short'}).format(new Date())}</time></div></header><main className="main-content">{children}</main></div>}

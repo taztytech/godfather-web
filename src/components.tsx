@@ -8,7 +8,7 @@ export function StatusBadge({ healthy, label }: { healthy: boolean | null; label
 }
 
 export function PageHeader({ title, description, actions }: { title: string; description: string; actions?: ReactNode }) {
-  return <header className="page-header"><div><h1>{title}</h1><p>{description}</p></div>{actions && <div className="page-actions">{actions}</div>}</header>
+  return <header className="page-header"><div><span className="eyebrow">OPERATIONS MODULE</span><h1>{title}</h1><p>{description}</p></div>{actions && <div className="page-actions">{actions}</div>}</header>
 }
 
 export function EmptyState({ icon = 'database', title, body }: { icon?: 'database' | 'incident'; title: string; body: string }) {
@@ -29,4 +29,3 @@ export function formatBytes(bytes?: number) {
   return gb >= 1 ? `${gb.toFixed(1)} GB` : `${(bytes / 1024 / 1024).toFixed(0)} MB`
 }
 export function formatMoney(value?: number) { return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(value || 0) }
-

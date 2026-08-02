@@ -1,27 +1,3 @@
-import { useAuth } from './auth'
-import { LoadingBlock } from './components'
-import { AppLayout } from './layout'
-import { usePath } from './navigation'
-import { AlertsPage } from './pages/AlertsPage'
-import { AuditPage } from './pages/AuditPage'
-import { DatastoresPage } from './pages/DatastoresPage'
-import { IncidentsPage } from './pages/IncidentsPage'
-import { LoginPage } from './pages/LoginPage'
-import { OverviewPage } from './pages/OverviewPage'
-import { SystemsPage } from './pages/SystemsPage'
-
-export default function App() {
-  const { admin, loading } = useAuth()
-  const path = usePath()
-  if (loading) return <main className="boot"><LoadingBlock /></main>
-  if (!admin) return <LoginPage />
-  const pages: Record<string, React.ReactNode> = {
-    '/': <OverviewPage />,
-    '/systems': <SystemsPage />,
-    '/datastores': <DatastoresPage />,
-    '/incidents': <IncidentsPage />,
-    '/alerts': <AlertsPage />,
-    '/audit': <AuditPage />,
-  }
-  return <AppLayout>{pages[path] || <OverviewPage />}</AppLayout>
-}
+import { useAuth } from './auth'; import { LoadingBlock } from './components'; import { AppLayout } from './layout'; import { usePath } from './navigation'
+import { LoginPage } from './pages/LoginPage'; import { ControlRoomPage } from './pages/ControlRoomPage'; import { BusinessPage } from './pages/BusinessPage'; import { ApplicationsPage } from './pages/ApplicationsPage'; import { OperationsPage } from './pages/OperationsPage'; import { DataControlPage } from './pages/DataControlPage'; import { SecurityPage } from './pages/SecurityPage'; import { SettingsPage } from './pages/SettingsPage'; import { IncidentsPage } from './pages/IncidentsPage'; import { AlertsPage } from './pages/AlertsPage'; import { AuditPage } from './pages/AuditPage'
+export default function App(){const{admin,loading}=useAuth();const path=usePath();if(loading)return <main className="boot"><LoadingBlock/></main>;if(!admin)return <LoginPage/>;const pages:Record<string,React.ReactNode>={'/':<ControlRoomPage/>,'/business':<BusinessPage/>,'/applications':<ApplicationsPage surface="mobile"/>,'/web-surfaces':<ApplicationsPage surface="web"/>,'/infrastructure':<OperationsPage/>,'/datastores':<DataControlPage/>,'/recovery':<OperationsPage recoveryOnly/>,'/incidents':<IncidentsPage/>,'/alerts':<AlertsPage/>,'/security':<SecurityPage/>,'/audit':<AuditPage/>,'/settings':<SettingsPage/>};return <AppLayout>{pages[path]||<ControlRoomPage/>}</AppLayout>}
